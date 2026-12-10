@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '**.html'
 
 permissions:
   contents: read
@@ -11,7 +13,7 @@ permissions:
   id-token: write
 
 jobs:
-  ci-test:
+  ci-html:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -23,7 +25,7 @@ jobs:
           root: .
 
   cd-deploy:
-    needs: ci-test
+    needs: ci-html
     runs-on: ubuntu-latest
     environment:
       name: github-pages
